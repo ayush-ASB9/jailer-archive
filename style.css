@@ -748,3 +748,27 @@ footer > p {
         gap: 35px;
     }
 }
+
+/* Append these to style.css. Nothing existing needs to change. */
+
+/* Short one-liners on the cast cards */
+.cast-desc {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    opacity: 0.65;
+    margin-top: 0.5rem;
+}
+
+/* Even image crops so the text blocks line up across the grid */
+.cast-card img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* Stop the credit from touching the Play button */
+.music-credit {
+    margin-bottom: 1.75rem;
+}
+
