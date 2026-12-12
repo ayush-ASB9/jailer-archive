@@ -131,6 +131,15 @@ a {
     color: var(--gold);
 }
 
+.hero-tagline {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
 .hero-description {
     color: #ccc;
     font-size: 13px;
