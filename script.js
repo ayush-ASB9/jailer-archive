@@ -18,7 +18,11 @@ links.forEach(function (link) {
 const music = document.getElementById("background-music");
 const musicButton = document.getElementById("music-toggle");
 
-function startMusic() {
+function startMusic(unmute = false) {
+    if (unmute) {
+        music.muted = false;
+    }
+
     music.play()
         .then(() => {
             musicButton.textContent = "TURN MUSIC OFF";
@@ -29,19 +33,23 @@ function startMusic() {
 }
 
 // Attempt autoplay when the website opens
-window.addEventListener("load", startMusic);
+window.addEventListener("load", function () {
+    startMusic();
+});
 
 // If autoplay is blocked, start on the visitor's first interaction
-document.addEventListener("click", function startOnInteraction() {
-    if (music.paused) {
-        startMusic();
+document.addEventListener("click", function startOnInteraction(event) {
+    if (event.target.closest("#music-toggle")) {
+        return;
     }
+
+    startMusic(true);
 }, { once: true });
 
 // Music control
 musicButton.addEventListener("click", function () {
-    if (music.paused) {
-        startMusic();
+    if (music.muted || music.paused) {
+        startMusic(true);
     } else {
         music.pause();
         musicButton.textContent = "PLAY MUSIC";
