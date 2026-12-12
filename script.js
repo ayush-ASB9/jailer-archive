@@ -34,7 +34,7 @@ function startMusic(unmute = false) {
 
 // Attempt autoplay when the website opens
 window.addEventListener("load", function () {
-    startMusic();
+    startMusic(true);
 });
 
 // If autoplay is blocked, start on the visitor's first interaction
